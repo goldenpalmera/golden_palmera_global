@@ -81,7 +81,7 @@ export default async function ServicePage({
         slug: service.slug,
         description: service.description,
         category: service.category,
-        coverImage: imageUrl ?? undefined,
+        coverImageUrl: imageUrl ?? undefined,
       })} />
       <main className="bg-[#f8f6f0] text-[#171717]">
         <ServiceHero service={service} />

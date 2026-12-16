@@ -47,6 +47,7 @@ export type ServicePageData = {
       url?: string;
     };
   };
+  coverImageUrl?: string;
   seo?: SeoData;
 };
 

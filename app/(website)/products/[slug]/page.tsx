@@ -78,7 +78,7 @@ export default async function ProductPage({
           slug: product.slug,
           name: product.name,
           description: product.description,
-          image: productImage ?? undefined,
+          imageUrl: productImage ?? undefined,
           category: product.category,
           botanicalName: product.botanicalName,
         })}
