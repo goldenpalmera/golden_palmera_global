@@ -6,7 +6,10 @@ import { PortableText } from "@portabletext/react";
 import { getBlogPostMetadata } from "@/content/blog/metadata";
 import { getRelatedBlogPosts } from "@/content/blog/related";
 import { getPost } from "@/content/blog/sanity";
-import { buildBlogArticleJsonLd } from "@/content/blog/seo";
+import { RelatedArticles } from "@/components/blog/RelatedArticles";
+import { getBlogStaticParams } from "@/content/blog/staticParams";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createArticleJsonLd } from "@/lib/seo/article-schema";
 import {
   calculateReadingTime,
   formatDate,
@@ -20,8 +23,7 @@ import {
   FALLBACK_BLOG_POSTS,
   FALLBACK_IMAGE_BY_SLUG,
 } from "@/content/blog/fallbacks";
-import { RelatedArticles } from "@/components/blog/RelatedArticles";
-import { getBlogStaticParams } from "@/content/blog/staticParams";
+
 
 type Props = {
   params: Promise<{
@@ -97,16 +99,19 @@ export default async function BlogArticlePage({
     article.author?.image,
   );
 
-  const jsonLd = buildBlogArticleJsonLd(article);
-
   return (
     <main className="bg-[#f7f6f1] text-[#182018]">
       {/* Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd),
-        }}
+      <JsonLd data={createArticleJsonLd({
+        _id: article._id,
+        slug: article.slug,
+        title: article.title,
+        excerpt: article.excerpt,
+        coverImage: authorImage ?? undefined,
+        category: article.category,
+        publishedAt: article.publishedAt,
+        author: article.author,
+      })}
       />
 
       {/* Hero */}

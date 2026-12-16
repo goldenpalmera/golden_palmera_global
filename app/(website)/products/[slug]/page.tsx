@@ -11,6 +11,9 @@ import { ProductCTA } from "@/components/products/ProductCTA";
 import { FALLBACK_PRODUCTS } from "@/content/products/fallbacks";
 import { getProductStaticParams } from "@/content/products/staticParams";
 import type { ProductPageProps } from "@/content/products/types";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createProductJsonLd } from "@/lib/seo/product-schema";
+import { getProductImageUrl } from "@/content/products/images";
 
 export async function generateStaticParams() {
   const products = await getProductStaticParams();
@@ -64,9 +67,22 @@ export default async function ProductPage({
           (item) => item.slug !== product.slug,
         ).slice(0, 3);
 
+  const productImage = 
+    getProductImageUrl(product.image)
 
   return (
     <>
+      <JsonLd 
+        data={createProductJsonLd({
+          _id: product._id,
+          slug: product.slug,
+          name: product.name,
+          description: product.description,
+          image: productImage ?? undefined,
+          category: product.category,
+          botanicalName: product.botanicalName,
+        })}
+      />
       <main>
         <ProductHero product={product} />
         <ProductGallery product={product} />

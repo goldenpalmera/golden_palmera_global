@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getService,
-} from "@/content/services/sanity";
-import {
-  getServiceMetadata,
-} from "@/content/services/metadata";
-import {
-  getServiceStaticParams,
-} from "@/content/services/staticParams";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createServiceJsonLd } from "@/lib/seo/service-schema";
+import { getService } from "@/content/services/sanity";
+import { getServiceMetadata } from "@/content/services/metadata";
+import { getServiceStaticParams } from "@/content/services/staticParams";
+import { getServiceImageUrl } from "@/content/services/images";
 import {
   ServiceHero,
   ServiceCoverImage,
@@ -74,12 +71,24 @@ export default async function ServicePage({
     notFound();
   }
 
+  const imageUrl = getServiceImageUrl(service.coverImage);
+
   return (
-    <main className="bg-[#f8f6f0] text-[#171717]">
-      <ServiceHero service={service} />
-      <ServiceCoverImage service={service} />
-      <ServiceContent service={service} />
-      <ServiceCTA />
-    </main>
+    <>
+      <JsonLd data={createServiceJsonLd({
+        _id: service._id,
+        title: service.title,
+        slug: service.slug,
+        description: service.description,
+        category: service.category,
+        coverImage: imageUrl ?? undefined,
+      })} />
+      <main className="bg-[#f8f6f0] text-[#171717]">
+        <ServiceHero service={service} />
+        <ServiceCoverImage service={service} />
+        <ServiceContent service={service} />
+        <ServiceCTA />
+      </main>
+    </>
   );
 }

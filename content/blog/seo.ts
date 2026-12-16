@@ -18,7 +18,6 @@ export function buildBlogArticleJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-
     headline: article.title,
 
     ...(article.excerpt
