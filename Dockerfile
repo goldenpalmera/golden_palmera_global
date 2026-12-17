@@ -53,7 +53,7 @@ RUN --mount=type=secret,id=SANITY_API_TOKEN \
 # Production
 # ----------------------------------------
 
-FROM node:22.23.2-alpine3.24 AS runner
+FROM base AS runner
 
 WORKDIR /app
 
