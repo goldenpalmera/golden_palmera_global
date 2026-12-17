@@ -28,9 +28,7 @@ export type BlogPost = {
   slug: string;
   excerpt?: string;
   coverImage?: SanityImageSource;
-
   author?: BlogPostAuthor;
-
   publishedAt?: string;
   category?: string;
   tags?: string[];

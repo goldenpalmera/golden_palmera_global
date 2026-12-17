@@ -14,6 +14,7 @@ export type Product = {
 
   image?: SanityImage;
   gallery?: SanityImage[];
+  imageUrl?: string;
 
   origin?: string;
   processing?: string;

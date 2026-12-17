@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Content-Signal: search=yes, ai-train=no, ai-input=yes
+
+Sitemap: https://goldenpalmeraglobal.com/sitemap.xml
