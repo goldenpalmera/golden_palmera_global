@@ -177,6 +177,14 @@ export function Footer({ settings }: FooterProps) {
               {bottomMessage}
             </p>
           )}
+
+          <Link href="/privacy-policy">
+            Privacy Policy
+          </Link>
+
+          <Link href="/terms-and-conditions">
+            Terms and Conditions
+          </Link>
         </div>
       </div>
     </footer>
