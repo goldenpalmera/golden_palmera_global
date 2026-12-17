@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { urlFor } from "@/sanity/lib/image";
 import { getHomeContent } from "@/content/home/getHomeContent";
 import { getHomeMetadata } from "@/content/home/metadata";
-import { jsonLd } from "@/lib/seo/structured-data";
-
+import { createHomeJsonLd } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   HeroSection,
   IntroSection,
@@ -23,14 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const content= await getHomeContent();
 
+  const heroImageUrl = content.hero.image
+  ? urlFor(content.hero.image).width(1200).url()
+  : undefined;
+
   return (
     <>
-     <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={createHomeJsonLd(heroImageUrl)} />
       <main className="site-shell">
         <HeroSection
           content={content.hero}

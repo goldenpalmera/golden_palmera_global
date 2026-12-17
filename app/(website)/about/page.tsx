@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/sharedComponents/PageHero";
 import { SupplyChainSection } from "@/components/home";
+import { getTeamMembers } from "@/content/about/getTeamMembers";
+import { getAboutPageMetadata } from "@/content/about/metadata";
+import { getAboutPage } from "@/content/about/getAboutPage";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { aboutJsonLd } from "@/lib/seo/structured-data";
 import {
   getFeaturedLeader,
   normalizeLeadership,
@@ -16,9 +21,7 @@ import {
   WhoWeAreSection,
   AboutCTA,
 } from "@/components/about";
-import { getTeamMembers } from "@/content/about/getTeamMembers";
-import { getAboutPageMetadata } from "@/content/about/metadata";
-import { getAboutPage } from "@/content/about/getAboutPage";
+
 export async function generateMetadata(): Promise<Metadata> {
   return await getAboutPageMetadata();
 }
@@ -45,6 +48,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd data={aboutJsonLd} />
       <main className="bg-[#f8f6f0] text-[#171717]">
         {/* Hero */}
         <PageHero
