@@ -1,4 +1,3 @@
-
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
@@ -6,7 +5,6 @@ import { auth } from "@/auth";
 function generateNonce(): string {
   return randomBytes(16).toString("base64");
 }
-
 
 function buildStudioCsp(): string {
   return [
@@ -70,26 +68,29 @@ function buildCsp(nonce: string): string {
 export default auth((request) => {
   const nonce = generateNonce();
   const pathname = request.nextUrl.pathname;
+
   const isStudio =
     pathname === "/studio" ||
     pathname.startsWith("/studio/");
+
   const csp = isStudio
     ? buildStudioCsp()
     : buildCsp(nonce);
 
-  // Pass the nonce and CSP to Next.js for nonce-aware rendering.
+  // Pass nonce and CSP to Next.js.
   const requestHeaders = new Headers(request.headers);
+
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
 
-  // Attach the enforced policy to every response from this proxy.
+  // Apply security headers to every response.
   const withCsp = (response: NextResponse): NextResponse => {
     response.headers.set("Content-Security-Policy", csp);
     response.headers.delete("Content-Security-Policy-Report-Only");
     return response;
   };
 
-  // Only protect /admin routes. Keep the login page public.
+  // Protect admin routes.
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     const user = request.auth?.user;
 
@@ -113,13 +114,38 @@ export default auth((request) => {
     }
   }
 
-  return withCsp(
-    NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    }),
-  );
+  // Serve Markdown when an agent requests the homepage.
+  const accept = request.headers.get("accept") ?? "";
+
+  const markdownPages = [
+    "/",
+    "/about",
+    "/products",
+    "/services",
+    "/compliance",
+    "/insights",
+  ];
+
+  if (
+    request.method === "GET" &&
+    accept.toLowerCase().includes("text/markdown") &&
+    markdownPages.includes(pathname)
+  ) {
+    const markdownUrl = request.nextUrl.clone();
+
+    markdownUrl.pathname =
+      pathname === "/"
+        ? "/markdown"
+        : `/markdown${pathname}`;
+
+    return withCsp(
+      NextResponse.rewrite(markdownUrl, {
+        request: {
+          headers: requestHeaders,
+        },
+      }),
+    );
+  }
 });
 
 export const config = {
