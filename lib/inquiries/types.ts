@@ -19,6 +19,7 @@ export const inquiryTypes = [
   "product",
   "partnership",
   "export_buyer",
+  "supplier",
 ] as const;
 
 export type InquiryType =
