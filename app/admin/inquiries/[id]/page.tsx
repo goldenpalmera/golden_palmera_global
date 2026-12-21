@@ -47,7 +47,10 @@ function inquiryTypeLabel(
       return "Export Buyer";
 
     case "contact":
-      return "Contact"
+      return "Contact";
+
+    case "supplier":
+    return "Supplier Enquiry";
 
     default:
       return "Inquiry";
@@ -297,6 +300,23 @@ export default async function InquiryDetailPage({
                 value={inquiry.companyWebsite}
                 href={inquiry.companyWebsite}
               />
+            </div>
+          </section>
+        )}
+
+        {inquiry.type === "supplier" && (
+          <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6">
+            <h2 className="text-lg font-semibold text-zinc-900">
+              Supplier Information
+            </h2>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <Info label="Commodity" value={inquiry.product} />
+              <Info label="Supply Capacity" value={inquiry.quantity} />
+              <Info label="Country of Origin" value={inquiry.country} />
+              <Info label="Supplier Category" value={inquiry.organizationType} />
+              <Info label="Markets Served" value={inquiry.market} />
+              <Info label="Company Website" value={inquiry.companyWebsite} />
             </div>
           </section>
         )}

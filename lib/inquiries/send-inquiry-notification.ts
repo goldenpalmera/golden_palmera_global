@@ -62,6 +62,9 @@ function getInquiryLabel(
     case "contact":
       return "General Contact";
 
+    case "supplier":
+    return "Supplier Enquiry";
+
     default:
       return "General Contact";
   }

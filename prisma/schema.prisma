@@ -17,6 +17,7 @@ enum InquiryType {
   GENERAL
   PARTNERSHIP
   EXPORT_BUYER
+  SUPPLIER
 }
 
 enum InquiryStatus {

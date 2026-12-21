@@ -5,6 +5,7 @@ const baseInquirySchema = z.object({
     "product",
     "partnership",
     "export_buyer",
+    "supplier",
   ]),
     
   name: z
@@ -184,6 +185,27 @@ export const inquirySchema =
             code: z.ZodIssueCode.custom,
             path: ["partnershipFocus"],
             message: "Please describe the partnership opportunity.",
+          });
+        }
+      }
+
+      /*
+      * Supplier enquiry
+      */
+      if (data.type === "supplier") {
+        if (!data.product) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ["product"],
+            message: "Please specify the commodity you supply.",
+          });
+        }
+
+        if (!data.country) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ["country"],
+            message: "Please specify the country of origin.",
           });
         }
       }

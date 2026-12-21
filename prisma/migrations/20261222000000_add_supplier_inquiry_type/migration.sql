@@ -1,0 +1,1 @@
+ALTER TYPE "InquiryType" ADD VALUE 'SUPPLIER';

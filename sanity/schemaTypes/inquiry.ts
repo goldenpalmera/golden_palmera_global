@@ -37,6 +37,10 @@ export const inquiry = defineType({
             title: "Export / Buyer",
             value: "export_buyer",
           },
+          {
+            title: "Supplier Enquiry",
+            value: "supplier",
+          },
         ],
         layout: "dropdown",
       },

@@ -69,6 +69,9 @@ function inquiryTypeLabel(type: string) {
     case "export_buyer":
       return "Export Buyer";
 
+    case "supplier":
+      return "Supplier Enquiry";
+
     default:
       return "Inquiry";
   }
