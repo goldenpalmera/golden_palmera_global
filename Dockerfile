@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:22.23.2-alpine3.24 AS base
+FROM node:26.15.1-alpine3.24 AS base
 
 RUN apk update && \
     apk upgrade --no-cache
