@@ -178,11 +178,17 @@ export function Footer({ settings }: FooterProps) {
             </p>
           )}
 
-          <Link href="/privacy-policy">
+          <Link 
+            href="/privacy-policy"
+            className="max-w-sm text-center text-[10px] italic text-gold-500/50 lg:text-right"
+          >
             Privacy Policy
           </Link>
 
-          <Link href="/terms-and-conditions">
+          <Link 
+            href="/terms-and-conditions"
+            className="max-w-sm text-center text-[10px] italic text-gold-500/50 lg:text-right"
+          >
             Terms and Conditions
           </Link>
         </div>
