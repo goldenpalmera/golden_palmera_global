@@ -31,6 +31,7 @@ import { advisoryBoardStat } from "./objects/advisoryBoardStat"
 import { caseStudy } from './objects/caseStudy';
 import { testimonial } from './objects/testimonial';
 import { inspectionPartner } from './objects/inspectionPartner';
+import {supplyChainStep} from './objects/supplyChainStep';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -64,7 +65,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     testimonial,
     inspectionPartner,
     caseStudy,
-    
+    supplyChainStep,
     inquiry,
     contact,
 

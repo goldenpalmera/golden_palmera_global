@@ -69,6 +69,10 @@ export default auth((request) => {
   const nonce = generateNonce();
   const pathname = request.nextUrl.pathname;
 
+  if (pathname === "/mcp") {
+    return NextResponse.next();
+  }
+
   const isStudio =
     pathname === "/studio" ||
     pathname.startsWith("/studio/");

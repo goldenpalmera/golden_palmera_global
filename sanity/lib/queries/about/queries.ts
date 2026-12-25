@@ -62,11 +62,11 @@ export const ABOUT_PAGE_QUERY = defineQuery(`
     _type == "supplyChainStep"
     && active == true
   ]
-  | order(order asc) {
-    _id,
+  | order(order asc, number asc) {
     number,
     title,
-    description
+    description,
+    order,
   }
 }
 `);

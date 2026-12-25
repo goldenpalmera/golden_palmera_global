@@ -40,7 +40,7 @@ export const siteSettings = defineType({
       title: "Company Tagline",
       type: "string",
       group: "company",
-      initialValue: "Global Limited",
+      initialValue: "From African farms to global markets",
       validation: (Rule) =>
         Rule.max(80),
     }),

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "golden-palmera-global",
+    "title": "Golden Palmera Global",
+    "version": "1.0.0"
+  },
+  "description": "MCP server for discovering and interacting with Golden Palmera Global, an African agricultural commodities and global trade company.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://goldenpalmeraglobal.com/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "tools": "dynamic"
+}
