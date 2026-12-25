@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getSanityClient } from "@/sanity/lib/client";
 
+export const dynamic = "force-dynamic";
+
 export const revalidate = 60;
 
 function portableTextToString(blocks: unknown): string {

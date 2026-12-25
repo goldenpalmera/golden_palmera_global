@@ -18,6 +18,7 @@
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@portabletext/react": "^8.0.1",
     "@portabletext/types": "^4.0.2",
     "@prisma/adapter-pg": "^7.10.0",
@@ -29,6 +30,7 @@
     "@upstash/redis": "^1.38.2",
     "clsx": "^2.1.1",
     "lucide-react": "^1.41.0",
+    "mcp-handler": "^2.6.0",
     "next": "^16.4.6",
     "next-auth": "^5.0.0-beta.32",
     "next-sanity": "^13.3.3",
@@ -36,6 +38,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "resend": "^6.22.0",
+    "sanity": "6.28.2",
     "tailwind-merge": "^3.6.0",
     "use-webmcp-tool": "^0.5.0",
     "zod": "^4.4.3"
@@ -70,5 +73,6 @@
     "@sanity/sdk-react": {
       "@sanity/workbench": "0.1.0-alpha.45"
     }
-  }
+  },
+  "packageManager": "pnpm@10.18.0+sha512.e804f889f1cecc40d572db084eec3e4881739f8dec69c0ff10d2d1beff9a4e309383ba27b5b750059d7f4c149535b6cd0d2cb1ed3aeb739239a4284a68f40cfa"
 }

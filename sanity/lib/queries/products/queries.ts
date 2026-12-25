@@ -42,22 +42,26 @@ export const PRODUCT_QUERY = defineQuery(`
     botanicalName,
     category,
     shortDescription,
-    description,
+    description[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "asset": asset->{
+          "url": url
+        }
+      }
+    },
 
     image {
-      asset-> {
-        _id,
-        url
-      },
+      "url": asset->url,
+      alt,
       hotspot,
       crop
     },
 
     gallery[] {
-      asset-> {
-        _id,
-        url
-      },
+      "url": asset->url,
+      alt,
       hotspot,
       crop
     },
