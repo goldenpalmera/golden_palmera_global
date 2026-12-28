@@ -53,15 +53,21 @@ export const PRODUCT_QUERY = defineQuery(`
     },
 
     image {
-      "url": asset->url,
-      alt,
+      asset-> {
+        _id,
+        url,
+        alt
+      },
       hotspot,
       crop
     },
 
     gallery[] {
-      "url": asset->url,
-      alt,
+      asset-> {
+        _id,
+        url,
+        alt
+      },
       hotspot,
       crop
     },

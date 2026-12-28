@@ -68,8 +68,14 @@ function buildCsp(nonce: string): string {
 export default auth((request) => {
   const nonce = generateNonce();
   const pathname = request.nextUrl.pathname;
+  const publicMcpPaths = new Set([
+    "/mcp",
+    "/mcp/",
+    "/mcp/server-card",
+    "/mcp/server-card/",
+  ]);
 
-  if (pathname === "/mcp") {
+  if (publicMcpPaths.has(pathname)) {
     return NextResponse.next();
   }
 

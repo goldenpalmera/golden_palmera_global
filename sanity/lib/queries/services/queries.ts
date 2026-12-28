@@ -51,7 +51,10 @@ export const SERVICE_QUERY = defineQuery(`
     items,
 
     coverImage {
-      "url": asset->url,
+      asset-> {
+        _id,
+        url
+      },
       alt,
       hotspot,
       crop

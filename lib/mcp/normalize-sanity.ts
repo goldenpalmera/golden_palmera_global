@@ -47,8 +47,12 @@ export function normalizeSanityImage(
 ): NormalizedImage | null {
   if (!isRecord(value)) return null;
 
+  // Support both nested Sanity asset references and direct URL projections.
   const asset = isRecord(value.asset) ? value.asset : null;
-  const url = nonEmptyString(asset?.url);
+
+  const url =
+    nonEmptyString(value.url) ??
+    nonEmptyString(asset?.url);
 
   if (!url) return null;
 

@@ -17,7 +17,7 @@ COPY package.json package-lock.json ./
 COPY prisma.config.ts ./
 COPY prisma ./prisma
 
-RUN npm ci
+RUN pnpm ci
 
 
 # ----------------------------------------
@@ -46,7 +46,7 @@ RUN --mount=type=secret,id=SANITY_API_TOKEN \
     export ADMIN_EMAIL="$(cat /run/secrets/ADMIN_EMAIL)" && \
     export SANITY_API_TOKEN="$(cat /run/secrets/SANITY_API_TOKEN)" && \
     export DATABASE_URL="$(cat /run/secrets/DATABASE_URL)" && \
-    npm run build
+    pnpm run build
 
 
 # ----------------------------------------

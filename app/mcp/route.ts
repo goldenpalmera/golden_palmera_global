@@ -262,6 +262,11 @@ const handler = createMcpHandler((server) => {
       }
     }
   );
+}, {
+  serverInfo: {
+    name: "Golden Palmera Global MCP",
+    version: "1.0.0",
+  },
 });
 
 export const GET = (request: Request) =>
