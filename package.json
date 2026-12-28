@@ -24,6 +24,7 @@
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@radix-ui/react-dialog": "^1.1.23",
+    "@sanity/icons": "^5.4.1",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.11.0",
     "@upstash/ratelimit": "^2.0.8",
@@ -55,7 +56,6 @@
     "prisma": "^7.10.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.4"
   },
   "overrides": {
