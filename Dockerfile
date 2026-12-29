@@ -11,7 +11,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN apk update && apk upgrade --no-cache
 
 # Enable the pnpm version declared in package.json
-RUN corepack enable
+RUN npm install -g pnpm@11.29.1
 
 # ----------------------------------------
 # Dependencies
@@ -22,7 +22,7 @@ FROM base AS deps
 WORKDIR /app
 
 # Copy pnpm manifests
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Copy Prisma configuration and schema
 COPY prisma.config.ts ./
