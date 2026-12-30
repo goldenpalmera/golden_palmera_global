@@ -64,14 +64,16 @@ ENV NEXT_PUBLIC_SANITY_DATASET=$NEXT_PUBLIC_SANITY_DATASET
 RUN --mount=type=secret,id=SANITY_API_TOKEN \
     --mount=type=secret,id=ADMIN_EMAIL \
     --mount=type=secret,id=DATABASE_URL \
-    --mount=type=secret,id=UPSTASH_REDIS_REST_URL \
-    --mount=type=secret,id=UPSTASH_REDIS_REST_TOKEN \
+    --mount=type=secret,id=RESEND_FROM_EMAIL \
+    --mount=type=secret,id=INQUIRY_NOTIFICATION_EMAIL \
+    export ADMIN_EMAIL="$(cat /run/secrets/ADMIN_EMAIL)" && \
     export SANITY_API_TOKEN="$(cat /run/secrets/SANITY_API_TOKEN)" && \
     export ADMIN_EMAIL="$(cat /run/secrets/ADMIN_EMAIL)" && \
     export DATABASE_URL="$(cat /run/secrets/DATABASE_URL)" && \
-    export UPSTASH_REDIS_REST_URL="$(cat /run/secrets/UPSTASH_REDIS_REST_URL)" && \
-    export UPSTASH_REDIS_REST_TOKEN="$(cat /run/secrets/UPSTASH_REDIS_REST_TOKEN)" && \
-    pnpm run build
+    export RESEND_FROM_EMAIL="$(cat /run/secrets/RESEND_FROM_EMAIL)" && \
+    export INQUIRY_NOTIFICATION_EMAIL="$(cat /run/secrets/INQUIRY_NOTIFICATION_EMAIL)" && \
+    npm run build
+
 
 # ----------------------------------------
 # Production
