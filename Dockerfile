@@ -56,9 +56,11 @@ COPY --from=deps /app/app/generated/prisma ./app/generated/prisma
 # Public build-time variables
 ARG NEXT_PUBLIC_SANITY_PROJECT_ID
 ARG NEXT_PUBLIC_SANITY_DATASET
+ARG ADMIN_EMAIL
 
 ENV NEXT_PUBLIC_SANITY_PROJECT_ID=$NEXT_PUBLIC_SANITY_PROJECT_ID
 ENV NEXT_PUBLIC_SANITY_DATASET=$NEXT_PUBLIC_SANITY_DATASET
+ENV ADMIN_EMAIL=$ADMIN_EMAIL
 
 # Build application using BuildKit secrets
 RUN --mount=type=secret,id=SANITY_API_TOKEN \
@@ -66,11 +68,15 @@ RUN --mount=type=secret,id=SANITY_API_TOKEN \
     --mount=type=secret,id=DATABASE_URL \
     --mount=type=secret,id=UPSTASH_REDIS_REST_URL \
     --mount=type=secret,id=UPSTASH_REDIS_REST_TOKEN \
+    --mount=type=secret,id=RESEND_FROM_EMAIL \
+    --mount=type=secret,id=INQUIRY_NOTIFICATION_EMAIL \
     export SANITY_API_TOKEN="$(cat /run/secrets/SANITY_API_TOKEN)" && \
     export ADMIN_EMAIL="$(cat /run/secrets/ADMIN_EMAIL)" && \
     export DATABASE_URL="$(cat /run/secrets/DATABASE_URL)" && \
     export UPSTASH_REDIS_REST_URL="$(cat /run/secrets/UPSTASH_REDIS_REST_URL)" && \
     export UPSTASH_REDIS_REST_TOKEN="$(cat /run/secrets/UPSTASH_REDIS_REST_TOKEN)" && \
+    export RESEND_FROM_EMAIL="$(cat /run/secrets/RESEND_FROM_EMAIL)" && \
+    export INQUIRY_NOTIFICATION_EMAIL="$(cat /run/secrets/INQUIRY_NOTIFICATION_EMAIL)" && \
     pnpm run build
 
 # ----------------------------------------
