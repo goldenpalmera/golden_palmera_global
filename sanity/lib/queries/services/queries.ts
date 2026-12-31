@@ -39,7 +39,15 @@ export const SERVICE_QUERY = defineQuery(`
     category,
     "slug": slug.current,
     shortDescription,
-    description,
+    description[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "asset": asset->{
+          "url": url
+        }
+      }
+    },
     items,
 
     coverImage {
@@ -47,6 +55,7 @@ export const SERVICE_QUERY = defineQuery(`
         _id,
         url
       },
+      alt,
       hotspot,
       crop
     },
