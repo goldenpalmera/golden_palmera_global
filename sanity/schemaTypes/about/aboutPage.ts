@@ -1,5 +1,3 @@
-// sanity/schemaTypes/aboutPage.ts
-
 import { defineField, defineType } from "sanity";
 
 export const aboutPage = defineType({
